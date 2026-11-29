@@ -58,7 +58,10 @@ struct RootView: View {
         .modifier(WideOverride(on: Launch.scene == "wide" || Launch.scene == "widehome"))
         .task { await Launch.run(model) }
         .task { await model.purchases.load(); model.syncPro() }
-        .onAppear { model.reduceMotion = reduceMotion }
+        .onAppear {
+            model.reduceMotion = reduceMotion
+            model.warmUp()
+        }
         .onChange(of: reduceMotion) { _, v in model.reduceMotion = v }
         .onChange(of: scenePhase) { _, phase in
             guard !model.still, !Launch.isDemo, phase == .active else { return }

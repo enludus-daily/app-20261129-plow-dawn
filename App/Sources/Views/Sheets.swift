@@ -248,8 +248,7 @@ struct TownTile: View {
 struct TownThumb: View {
     let index: Int
     var body: some View {
-        let town = TownMaker.make(index: index)
-        let night = Night(town: town, rate: 2, tank: 100, ambulance: Ambulance(house: 0, minute: 999), seed: 0)
+        let night = NightMaker.sketch(town: index)
         TownCanvas(state: MapState(night: night, outcome: Simulator.run(night, Plan.empty(night)), plan: Plan.empty(night), plow: 0,
                                    minute: 300, phase: .plan, walk: 0, showForecast: false, beaconOn: false))
             .aspectRatio(CGFloat(Town.cols) / CGFloat(Town.rows), contentMode: .fit)
@@ -333,7 +332,7 @@ struct DaysSheet: View {
                     .font(Theme.clock(14))
                     .foregroundStyle(Theme.ink)
                     .frame(width: 56, alignment: .leading)
-                Text(TownNames.name(model.dailyNight(day).town.index))
+                Text(TownNames.name(NightMaker.dailyTown(day)))
                     .font(Theme.label(14, .semibold))
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)

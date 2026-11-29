@@ -82,7 +82,8 @@ struct HomeView: View {
     // MARK: 今夜の町
 
     private var tonightCard: some View {
-        let n = model.todayNight
+        let ready = model.todayReady
+        let n = ready ?? NightMaker.sketch(town: NightMaker.dailyTown(model.today))
         let record = model.save.days[model.today]
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
@@ -107,10 +108,10 @@ struct HomeView: View {
                 .layoutPriority(-1)
                 .allowsHitTesting(false)
             HStack(spacing: 6) {
-                fact("snowflake", trf("%.1f cm/時", "%.1f cm/h", n.rate))
+                fact("snowflake", ready == nil ? "…" : trf("%.1f cm/時", "%.1f cm/h", n.rate))
                 fact("person.2.fill", trf("%d 人", "%d people", n.town.totalPeople))
-                fact("cross.case.fill", Clock.text(n.ambulance.minute), tint: Theme.red)
-                fact("fuelpump.fill", "\(n.tank)")
+                fact("cross.case.fill", ready == nil ? "…" : Clock.text(n.ambulance.minute), tint: Theme.red)
+                fact("fuelpump.fill", ready == nil ? "…" : "\(n.tank)")
             }
             if let r = record {
                 Text(trf("今夜の結果：%d / %d 人が朝に着いた%@", "Tonight: %d of %d people made it%@", r.arrived, r.total, r.ambulance ? tr("・救急車も間に合った", " · ambulance made it") : ""))

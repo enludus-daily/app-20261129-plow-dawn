@@ -92,7 +92,17 @@ enum NightMaker {
     /// 毎日の町（同じ日はみんな同じ。無料の町から選ぶ）
     static func daily(_ day: String) -> Night {
         let seed = Days.seed("plow-" + day)
-        return make(town: Int(seed % UInt64(TownMaker.freeTowns)), seed: seed)
+        return make(town: dailyTown(day), seed: seed)
+    }
+
+    /// その日の町の番号だけ（一覧に名前を出すとき。夜を作るより軽い）
+    static func dailyTown(_ day: String) -> Int {
+        Int(Days.seed("plow-" + day) % UInt64(TownMaker.freeTowns))
+    }
+
+    /// 解き手を通さない、見た目だけの夜（起動直後の仮の地図・町の一覧の小さな地図）
+    static func sketch(town index: Int) -> Night {
+        Night(town: TownMaker.make(index: index), rate: 2, tank: 100, ambulance: Ambulance(house: 0, minute: 999), seed: 0)
     }
 }
 

@@ -104,7 +104,7 @@ final class AppModel {
         relaxed = persists ? d.bool(forKey: "relaxed") : false
         let bundle = Bundle.main.bundleIdentifier ?? "com.enludus.daily.022"
         purchases = PurchaseStore(productIDs: [ProductID.pro(bundleID: bundle)], proProductIDs: [ProductID.pro(bundleID: bundle)])
-        let n = NightMaker.make(town: 0, seed: 1)
+        let n = NightMaker.sketch(town: 0)
         night = n
         plan = Plan.empty(n)
         preview = Simulator.run(n, Plan.empty(n))
@@ -140,6 +140,53 @@ final class AppModel {
     }
 
     var todayNight: Night { dailyNight(today) }
+
+    /// 今夜の町（裏で作り終えたら入る。作っている間、画面は仮の地図を出す）
+    var todayReady: Night?
+    /// 上手な道順（ヒント用）。夜ごとに裏で 1 回だけ解く
+    @ObservationIgnored private var bestCache: [String: Plan] = [:]
+    @ObservationIgnored private var solving: Set<String> = []
+
+    private func key(_ n: Night) -> String { "\(n.town.index)-\(n.seed)-\(n.rate)-\(n.tank)" }
+
+    /// 起動したら、今夜の町とその解き手を裏で用意する（主の処理を止めない）
+    func warmUp() {
+        let day = today
+        if let n = cache["d" + day] {
+            todayReady = n
+            solveInBackground(n)
+            return
+        }
+        Task.detached(priority: .userInitiated) { [weak self] in
+            let n = NightMaker.daily(day)
+            let best = Solver.best(n).plan
+            await self?.store(day: day, night: n, best: best)
+        }
+    }
+
+    private func store(day: String, night n: Night, best: Plan) {
+        if cache["d" + day] == nil { cache["d" + day] = n }
+        bestCache[key(n)] = best
+        if day == today { todayReady = cache["d" + day] }
+    }
+
+    private func solveInBackground(_ n: Night) {
+        let k = key(n)
+        guard bestCache[k] == nil, !solving.contains(k) else { return }
+        solving.insert(k)
+        Task.detached(priority: .userInitiated) { [weak self] in
+            let best = Solver.best(n).plan
+            await self?.storeBest(k, best)
+        }
+    }
+
+    private func storeBest(_ k: String, _ best: Plan) {
+        bestCache[k] = best
+        solving.remove(k)
+        if hintWaiting && key(night) == k { hintWaiting = false; hint() }
+    }
+
+    @ObservationIgnored private var hintWaiting = false
     var playedToday: Bool { save.days[today] != nil }
     func unlocked(_ town: Int) -> Bool { town < TownMaker.freeTowns || pro }
 
@@ -171,7 +218,9 @@ final class AppModel {
         pops = []
         banner = nil
         ambulanceShown = false
+        hintWaiting = false
         refreshPreview()
+        solveInBackground(n)
         activeSheet = nil
         screen = .play
         press()
@@ -245,7 +294,13 @@ final class AppModel {
     /// ヒント：上手な道順の最初の 4 割と、出発の時刻を置く（1 晩に何度でも。星は減らない）
     func hint() {
         guard phase == .plan else { return }
-        let best = Solver.best(night).plan
+        guard let best = bestCache[key(night)] else {
+            // まだ解いている：解き終えたらヒントを出す
+            hintWaiting = true
+            banner = tr("ヒントを考えています…", "Working out a hint…")
+            solveInBackground(night)
+            return
+        }
         let r = best.routes[0]
         plan.routes[plow] = Array(r.prefix(max(2, r.count * 2 / 5)))
         plan.departures[plow] = best.departures[0]
