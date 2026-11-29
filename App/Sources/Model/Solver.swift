@@ -139,16 +139,23 @@ enum Solver {
         for policy in Policy.allCases {
             for amb in [false, true] {
                 let r = route(night, policy: policy, gas: true, ambulanceFirst: amb, rng: &rng)
-                for dep in stride(from: 0, through: 360, by: Rules.departureStep) {
+                // 出発の時刻は 30 分刻みで当たりをつけ、良かった時刻の前後 20 分を 10 分刻みで詰める
+                var localBest = (score: -1.0, dep: 0)
+                func tryDeparture(_ dep: Int) {
+                    guard dep >= 0 && dep <= 360 else { return }
                     let plan = Plan(routes: [r], departures: [dep])
                     let o = Simulator.run(night, plan)
                     let score = o.share + (o.ambulanceMadeIt ? 0.12 : 0)
+                    if score > localBest.score + 1e-9 { localBest = (score, dep) }
                     if score > bestScore + 1e-9 {
                         bestScore = score
                         bestPlan = plan
                         bestOutcome = o
                     }
                 }
+                for dep in stride(from: 0, through: 360, by: Rules.departureStep * 3) { tryDeparture(dep) }
+                let center = localBest.dep
+                for d in [-20, -10, 10, 20] { tryDeparture(center + d) }
             }
         }
         return (bestPlan, bestOutcome)

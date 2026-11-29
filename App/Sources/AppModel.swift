@@ -151,6 +151,8 @@ final class AppModel {
 
     /// 起動したら、今夜の町とその解き手を裏で用意する（主の処理を止めない）
     func warmUp() {
+        // UI テストでは裏で解かない（CPU を取り合って XCUITest の判定が遅れるため。必要なときにその場で解く）
+        guard !calm else { return }
         let day = today
         if let n = cache["d" + day] {
             todayReady = n
@@ -171,6 +173,7 @@ final class AppModel {
     }
 
     private func solveInBackground(_ n: Night) {
+        guard !calm else { return }
         let k = key(n)
         guard bestCache[k] == nil, !solving.contains(k) else { return }
         solving.insert(k)
