@@ -63,10 +63,10 @@ enum Theme {
         return Color(red: lerp(0.10, 0.97, t), green: lerp(0.15, 0.78, t), blue: lerp(0.25, 0.78, t))
     }
 
-    /// 地図にかける夜の暗さ（0〜0.42）
+    /// 地図にかける夜の暗さ（0〜0.3）。雪の白さが沈まないよう浅めにし、夜らしさは灯りで出す
     static func darkness(_ minute: Double) -> Double {
         let t = max(0, min(1, (minute - 240) / 180))
-        return 0.42 * (1 - t)
+        return 0.3 * (1 - t)
     }
 
     static func lerp(_ a: Double, _ b: Double, _ t: Double) -> Double { a + (b - a) * t }

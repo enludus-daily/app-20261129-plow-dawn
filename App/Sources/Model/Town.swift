@@ -310,7 +310,7 @@ enum TownMaker {
         var decor = Array(repeating: 0, count: w * h)
         for i in 0..<(w * h) where ground[i] == .block && !houseCells.contains(Cell(i % w, i / w)) && !goals.values.contains(Cell(i % w, i / w)) {
             let r = rng.unit()
-            decor[i] = r < 0.45 ? 1 : (r < 0.75 ? 2 : 3)
+            decor[i] = r < 0.3 ? 1 : (r < 0.85 ? 2 : 3)
         }
 
         // 吹きだまり：建物に挟まれた道は積もりにくく、吹きさらし（交差点・端・水辺・坂）は積もりやすい

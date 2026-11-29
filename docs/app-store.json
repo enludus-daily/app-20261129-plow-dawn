@@ -1,21 +1,21 @@
 {
   "_doc": "App Store Connect に API で入れる情報（.github/workflows/asc.yml の metadata が読む）。文字数：name・subtitle 30、keywords 100（カンマ区切り）、promotionalText 170、description 4000。カテゴリの ID は EDUCATION・PRODUCTIVITY・UTILITIES・LIFESTYLE・HEALTH_AND_FITNESS など。審査への提出と App プライバシーの申告は本人が行う。",
   "locale": "ja",
-  "name": "",
-  "subtitle": "",
-  "primaryCategory": "",
-  "secondaryCategory": "",
+  "name": "ゆきかき夜明け：除雪の道順パズル",
+  "subtitle": "雪の夜、朝7時までに町をつなげ",
+  "primaryCategory": "GAMES",
+  "secondaryCategory": "ENTERTAINMENT",
   "supportUrl": "https://github.com/enludus-daily/app-20261129-plow-dawn/issues",
   "privacyPolicyUrl": "https://github.com/enludus-daily/app-20261129-plow-dawn/blob/main/PRIVACY.md",
-  "keywords": "",
-  "promotionalText": "",
-  "description": "",
-  "whatToTest": "",
+  "keywords": "除雪,雪かき,パズル,道順,交通,線を引く,一筆,冬,雪,町づくり,ルート,救急車,毎日,脳トレ",
+  "promotionalText": "大雪の夜。除雪車の道順を指で引き、出発の時刻を決めて出動。早くかいた道はまた積もる——朝7時、町の人は駅に着けるか。",
+  "description": "大雪の夜、町の除雪をまかされた。朝 7 時になると、家の人たちは駅・学校・病院へ歩いて出かける。それまでに道をつなげよう。\n\n■ 遊び方\n・車庫から道を指でなぞって、除雪車の道順を引く\n・出発の時刻を決めて「出動」。夜を早回しで見守る\n・朝 7 時、空が明けて人が歩き出す。着いた人の割合で星がつく\n\n■ 雪は降りつづく\nかいた道にもまた雪が積もる。早くかきすぎると朝には埋まり、遅すぎると間に合わない。吹きだまりはすぐ埋まり、坂は燃料を 2 倍使う。燃料が切れる前に給油所へ。夜中には救急車の呼び出しも 1 回くる。\n\n■ 毎日の町\n今夜の町は日付で決まり、だれでも同じ町・同じ雪。連続日数、町ごとの星、朝に届けた人の数がたまっていく。結果は答えの見えない形で共有できる。\n\n■ 無料で遊べるもの\n今夜の町、20 の町、救急車、星、共有、ヒント\n\n■ Pro（買い切り）\n・町が 50 に（港町・坂の町・川の町、給油所が 2 つの町も）\n・除雪車 2 台：別々の道順と出発の時刻\n・過去 30 夜の町\n・のんびりモード\n\n記録は端末の中だけに保存します。ログイン・広告・解析はありません。",
+  "whatToTest": "今夜の町で、車庫から道をなぞって道順を引き、出発の時刻を変えて「出動」してください。引いている間の道の色（朝まで持つ／埋まる／走れない）、早回し中の救急車と燃料、朝に人が歩き出す様子、結果と共有、町をえらぶ・過去の夜・設定、Pro の購入と復元（サンドボックス）を確かめてください。英語の表示も見てください。",
   "en-US": {
-    "name": "",
-    "subtitle": "",
-    "keywords": "",
-    "promotionalText": "",
-    "description": ""
+    "name": "Plow by Dawn: Snow Routes",
+    "subtitle": "Clear the town before 7 a.m.",
+    "keywords": "snowplow,snow,plow,puzzle,route,traffic,draw,lines,winter,city,roads,daily,brain,strategy",
+    "promotionalText": "A blizzard night. Trace your snowplow's route, pick when to roll out, and race the snow that keeps falling. Will the town reach the station by 7 a.m.?",
+    "description": "It's snowing hard, and you're in charge of the plow. At 7 a.m. everyone in town walks to the station, the school and the hospital. Open the roads before they leave.\n\nHOW TO PLAY\n• Trace streets from the depot to draw your plow's route\n• Choose a start time and tap Go — watch the night in fast-forward\n• At dawn people head out. Earn stars for how many make it\n\nTHE SNOW KEEPS FALLING\nCleared roads fill back in. Plow too early and they're buried by morning; too late and you won't finish. Drifts refill fast, hills burn double fuel, and you'll need the gas station before the tank runs dry. One ambulance call comes in the night.\n\nA NEW TOWN EVERY NIGHT\nTonight's town is the same for everyone. Build a streak, collect stars in every town, and share your result without spoilers.\n\nFREE\nTonight's town, 20 towns, ambulance calls, stars, sharing and hints\n\nPRO (one-time purchase)\n• 50 towns — harbors, hills, rivers, towns with two gas stations\n• Two plows with separate routes and start times\n• The past 30 nights\n• Relaxed mode\n\nYour records stay on your device. No login, no ads, no analytics."
   }
 }

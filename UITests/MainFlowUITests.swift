@@ -8,7 +8,7 @@ import XCTest
 /// その日のアプリの主な流れ。
 enum MainFlow {
     /// 起動引数（見本のデータで開くなど。保存されたデータを壊さないもの）
-    static let launchArguments: [String] = []
+    static let launchArguments: [String] = ["-uiTestFresh"]
 
     /// 1 操作ずつ。各操作のあとに撮る。
     /// 案内 3 ページ → 今夜の町 → ヒント → 出発を遅く → 出動 → 早送り → 引き直す → 消す → ホーム → 町 → 過去の夜 → 設定

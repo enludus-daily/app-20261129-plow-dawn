@@ -83,7 +83,7 @@ struct TownPainter {
         drawRoute(&ctx)
         // 夜の暗さ（灯りはこのあとに描いて、暗さの上で光らせる）
         let dark = Theme.darkness(state.minute)
-        if dark > 0.01 { ctx.fill(Path(full), with: .color(Theme.night.opacity(dark))) }
+        if dark > 0.01 { ctx.fill(Path(full), with: .color(Color(hex: 0x2A3F6E).opacity(dark))) }
         let dawn = max(0, min(1, (state.minute - 330) / 90))
         if dawn > 0.01 { ctx.fill(Path(full), with: .color(Theme.dawnPink.opacity(0.22 * dawn))) }
         drawLights(&ctx, dark: dark)
@@ -118,10 +118,23 @@ struct TownPainter {
         }
     }
 
+    /// 真上から見たもみの木：星形の枝に雪が乗る
     func drawTree(_ ctx: inout GraphicsContext, at p: CGPoint, r: CGFloat) {
-        ctx.fill(Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r * 0.8, width: r * 2, height: r * 2)), with: .color(Theme.snowDeep.opacity(0.5)))
-        ctx.fill(Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)), with: .color(Color(hex: 0x3F6157)))
-        ctx.fill(Path(ellipseIn: CGRect(x: p.x - r * 0.75, y: p.y - r * 0.95, width: r * 1.3, height: r * 1.1)), with: .color(Color.white.opacity(0.92)))
+        func star(_ radius: CGFloat, inner: CGFloat, dx: CGFloat = 0, dy: CGFloat = 0) -> Path {
+            var path = Path()
+            for i in 0..<12 {
+                let a = Double(i) * .pi / 6 - .pi / 2
+                let rr = i % 2 == 0 ? radius : radius * inner
+                let pt = CGPoint(x: p.x + dx + CGFloat(cos(a)) * rr, y: p.y + dy + CGFloat(sin(a)) * rr)
+                if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
+            }
+            path.closeSubpath()
+            return path
+        }
+        ctx.fill(star(r, inner: 0.62, dx: r * 0.15, dy: r * 0.25), with: .color(Theme.snowDeep.opacity(0.45)))
+        ctx.fill(star(r, inner: 0.62), with: .color(Color(hex: 0x4F7D6B)))
+        ctx.fill(star(r * 0.66, inner: 0.6), with: .color(Color.white.opacity(0.9)))
+        ctx.fill(Path(ellipseIn: CGRect(x: p.x - r * 0.12, y: p.y - r * 0.12, width: r * 0.24, height: r * 0.24)), with: .color(Color(hex: 0x4F7D6B)))
     }
 
     // MARK: 水
@@ -179,7 +192,8 @@ struct TownPainter {
         let roads = town.roadCells
         // 縁（雪の土手の影）
         for c in roads {
-            ctx.fill(roadShape(c, inset: 0.08), with: .color(Theme.snowShade))
+            ctx.fill(roadShape(c, inset: 0.06), with: .color(Theme.snowDeep.opacity(0.55)))
+            ctx.fill(roadShape(c, inset: 0.1), with: .color(Theme.snowShade))
         }
         for c in roads {
             let snow = state.outcome.snow(c, at: m)
@@ -374,7 +388,7 @@ struct TownPainter {
 
     func drawLights(_ ctx: inout GraphicsContext, dark: Double) {
         guard dark > 0.02 else { return }
-        let glow = dark / 0.42
+        let glow = dark / 0.3
         // 家の窓
         for h in town.houses {
             let r = rect(h.cell)
