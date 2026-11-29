@@ -1,42 +1,1300 @@
 {
   "sourceLanguage": "ja",
   "strings": {
-    "はじめる": {
+    "%.1f cm/時": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start"
+            "value": "%.1f cm/h"
           }
         }
       }
     },
-    "リセット": {
+    "%@の地図。家 %d 軒、%d 人。": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset"
+            "value": "Map of %@. %d houses, %d people."
           }
         }
       }
     },
-    "1 たす": {
+    "%d / %d 人が朝 7 時に着いた": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add 1"
+            "value": "%d of %d people arrived by 7:00"
           }
         }
       }
     },
-    "回数 %lld": {
+    "%d 人": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Count %lld"
+            "value": "%d people"
+          }
+        }
+      }
+    },
+    "%d 号車": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plow %d"
+          }
+        }
+      }
+    },
+    "%d 夜連続": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d nights in a row"
+          }
+        }
+      }
+    },
+    "%d 軒中 %d 軒から着いた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$d of %1$d houses made it"
+          }
+        }
+      }
+    },
+    "1 号車と 2 号車で、別々の道順と出発の時刻を引ける": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw separate routes and start times for plow 1 and plow 2"
+          }
+        }
+      }
+    },
+    "1 回の購入で、ずっと": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One purchase, forever"
+          }
+        }
+      }
+    },
+    "Pro でできること": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Pro adds"
+          }
+        }
+      }
+    },
+    "Pro にする（%@・買い切り）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Pro (%@, one-time)"
+          }
+        }
+      }
+    },
+    "Pro を使えます。ありがとうございます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro is active. Thank you!"
+          }
+        }
+      }
+    },
+    "、星 %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", %d stars"
+          }
+        }
+      }
+    },
+    "いちばん長い連続 %d 夜": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best streak %d nights"
+          }
+        }
+      }
+    },
+    "いまは購入できません。通信を確かめて、あとで開き直してください。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchases aren't available right now. Check your connection and try again later."
+          }
+        }
+      }
+    },
+    "おかえり。今夜も町が雪に埋もれそう。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome back. The town is snowing in again."
+          }
+        }
+      }
+    },
+    "かいた道にもまた雪が積もる。早すぎると朝には埋まり、遅すぎると間に合わない。出発の時刻と、かく順番を決めよう。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleared roads fill back in. Too early and they're buried by dawn; too late and you won't finish. Choose when to leave and what to clear first."
+          }
+        }
+      }
+    },
+    "この町の星を更新した": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New best for this town"
+          }
+        }
+      }
+    },
+    "つぎへ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "のんびりモード": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaxed mode"
+          }
+        }
+      }
+    },
+    "のんびりモード（Pro）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaxed mode (Pro)"
+          }
+        }
+      }
+    },
+    "ほとんど届いた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost everyone made it"
+          }
+        }
+      }
+    },
+    "まだ記録がありません。今夜の町に出動すると、ここに夜ごとの結果がたまります。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No nights yet. Head out tonight and your results will collect here."
+          }
+        }
+      }
+    },
+    "ゆきかき夜明け": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plow by Dawn"
+          }
+        }
+      }
+    },
+    "ゆきかき夜明け Pro": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plow by Dawn Pro"
+          }
+        }
+      }
+    },
+    "ヒント": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        }
+      }
+    },
+    "ヒント：%@ に出て、町の外れから。続きは自分で": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint: leave at %@ and start from the edge. The rest is yours"
+          }
+        }
+      }
+    },
+    "プライバシー": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "ホームへ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "ホームへ戻る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to home"
+          }
+        }
+      }
+    },
+    "・救急車も間に合った": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · ambulance made it"
+          }
+        }
+      }
+    },
+    "今夜": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight"
+          }
+        }
+      }
+    },
+    "今夜の町": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight's town"
+          }
+        }
+      }
+    },
+    "今夜の町へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To tonight's town"
+          }
+        }
+      }
+    },
+    "今夜の町へ出動": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head out tonight"
+          }
+        }
+      }
+    },
+    "今夜の町をもう一度": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replay tonight's town"
+          }
+        }
+      }
+    },
+    "今夜の町・町 20・救急車・星・共有は、ずっと無料です。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight's town, 20 towns, ambulances, stars and sharing stay free."
+          }
+        }
+      }
+    },
+    "今夜の結果：%d / %d 人が朝に着いた%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight: %d of %d people made it%@"
+          }
+        }
+      }
+    },
+    "共有": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "出動": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go"
+          }
+        }
+      }
+    },
+    "出発": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave at"
+          }
+        }
+      }
+    },
+    "出発 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out %@"
+          }
+        }
+      }
+    },
+    "出発を 30 分早く": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave 30 min earlier"
+          }
+        }
+      }
+    },
+    "出発を 30 分遅く": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave 30 min later"
+          }
+        }
+      }
+    },
+    "切れる": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "効果音": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound effects"
+          }
+        }
+      }
+    },
+    "半分の人が着いた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Half the town made it"
+          }
+        }
+      }
+    },
+    "吹きだまり（波の線）は最後にかくと、朝まで持ちやすい。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear drifts (wavy lines) last so they stay open till dawn."
+          }
+        }
+      }
+    },
+    "夜": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "night"
+          }
+        }
+      }
+    },
+    "夜連続": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nights"
+          }
+        }
+      }
+    },
+    "大雪の夜、朝 7 時までに町をつなげ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear the town before 7 a.m."
+          }
+        }
+      }
+    },
+    "大雪の夜。朝 7 時に町が動き出す": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A snowy night. The town wakes at 7"
+          }
+        }
+      }
+    },
+    "家の人は駅・学校・病院へ歩いて出かける。雪でつながっていない道は通れない。夜中には救急車の呼び出しも 1 回くる。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People walk to the station, school and hospital. Snowed-in streets block them. One ambulance call comes in the night."
+          }
+        }
+      }
+    },
+    "引き直す": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "戻す": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "承認を待っています。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for approval."
+          }
+        }
+      }
+    },
+    "振動": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
+          }
+        }
+      }
+    },
+    "救急車": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambulances"
+          }
+        }
+      }
+    },
+    "救急車が病院まで通れた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ambulance reached the hospital"
+          }
+        }
+      }
+    },
+    "救急車が通れた！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ambulance got through!"
+          }
+        }
+      }
+    },
+    "救急車が雪で通れない…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ambulance is stuck in snow…"
+          }
+        }
+      }
+    },
+    "救急車が雪で通れなかった": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ambulance got stuck"
+          }
+        }
+      }
+    },
+    "救急車の呼び出し %@。そのとき病院まで通れれば間に合う": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambulance call at %@. The road to the hospital must be clear then"
+          }
+        }
+      }
+    },
+    "救急車の時刻までに、赤い十字の家から病院までを先にかいておこう。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before the call, clear the way from the red-cross house to the hospital."
+          }
+        }
+      }
+    },
+    "早くかいた道は、朝までにまた積もる。出発を遅らせて、町の外れから駅へ向かってかこう。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roads cleared early fill back in. Leave later and work from the edge of town toward the station."
+          }
+        }
+      }
+    },
+    "星 %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d stars"
+          }
+        }
+      }
+    },
+    "星 %d / %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stars %d / %d"
+          }
+        }
+      }
+    },
+    "時刻 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time %@"
+          }
+        }
+      }
+    },
+    "朝": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dawn"
+          }
+        }
+      }
+    },
+    "朝 7:00 の道": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roads at 7:00"
+          }
+        }
+      }
+    },
+    "朝には埋まる（早すぎ）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buried by dawn (too early)"
+          }
+        }
+      }
+    },
+    "朝に届けた人": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People delivered"
+          }
+        }
+      }
+    },
+    "朝まで %d/%d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holds %d/%d"
+          }
+        }
+      }
+    },
+    "朝まで持つ道": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stays clear till dawn"
+          }
+        }
+      }
+    },
+    "朝まで早送り": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip to dawn"
+          }
+        }
+      }
+    },
+    "未出動": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not played"
+          }
+        }
+      }
+    },
+    "波の線＝吹きだまり（早く埋まる）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waves = drifts (refill fast)"
+          }
+        }
+      }
+    },
+    "消す": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "港町・坂の町・川の町など 30 の町が増える。給油所が 2 つの町も": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 more harbor, hill and river towns, some with two gas stations"
+          }
+        }
+      }
+    },
+    "満タン": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full"
+          }
+        }
+      }
+    },
+    "燃料 残り %d / %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuel %d of %d left"
+          }
+        }
+      }
+    },
+    "燃料が足りないときは、給油所（オレンジの枠）を道順に入れると満タンになる。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When fuel is short, route through the gas station (orange box) to refill."
+          }
+        }
+      }
+    },
+    "燃料が途中で切れる": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuel runs out on the way"
+          }
+        }
+      }
+    },
+    "燃料はもった": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuel lasted"
+          }
+        }
+      }
+    },
+    "燃料切れ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "燃料切れ！ 除雪車が止まった": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out of fuel! The plow stopped"
+          }
+        }
+      }
+    },
+    "町が 20 → 50": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 towns instead of 20"
+          }
+        }
+      }
+    },
+    "町が雪に埋もれた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The town is snowed in"
+          }
+        }
+      }
+    },
+    "町じゅう、つながった": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The whole town is open"
+          }
+        }
+      }
+    },
+    "町の星": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Town stars"
+          }
+        }
+      }
+    },
+    "町をえらぶ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Towns"
+          }
+        }
+      }
+    },
+    "町をえらんで遊ぶとき、雪が弱く燃料が多い": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lighter snow and more fuel in chosen towns"
+          }
+        }
+      }
+    },
+    "終わり %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done %@"
+          }
+        }
+      }
+    },
+    "結果を見る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See results"
+          }
+        }
+      }
+    },
+    "記録は端末の中だけに保存し、外に送りません。ログイン・広告・解析はありません。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your records stay on this device. No login, no ads, no analytics."
+          }
+        }
+      }
+    },
+    "設定": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "読み込み中…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        }
+      }
+    },
+    "購入できませんでした。時間をおいて試してください。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase didn't go through. Please try again later."
+          }
+        }
+      }
+    },
+    "購入を復元": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchases"
+          }
+        }
+      }
+    },
+    "走れない（燃料・時間）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unreachable (fuel/time)"
+          }
+        }
+      }
+    },
+    "車庫からなぞると、除雪車が走る道になる。燃料が切れると止まるので、給油所に寄って満タンに。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trace from the depot to set the plow's route. It stops when fuel runs out, so swing by the gas station."
+          }
+        }
+      }
+    },
+    "車庫（オレンジの縞）から、道を指でなぞって道順を引こう。出発の時刻も決めて「出動」。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trace the streets from the depot (orange stripes) to draw a route. Pick a start time, then tap Go."
+          }
+        }
+      }
+    },
+    "逃した夜の町も、あとから出動できる": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play any daily town you missed"
+          }
+        }
+      }
+    },
+    "途中で燃料が切れた（給油所に寄ろう）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ran out of fuel (stop at the gas station)"
+          }
+        }
+      }
+    },
+    "遊びかた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "遊び方": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to play"
+          }
+        }
+      }
+    },
+    "遊び方をもう一度見る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how to play"
+          }
+        }
+      }
+    },
+    "過去 30 夜": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past 30 nights"
+          }
+        }
+      }
+    },
+    "過去の夜": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past nights"
+          }
+        }
+      }
+    },
+    "道をなぞって、除雪車の道順を引く": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trace streets to route your plow"
+          }
+        }
+      }
+    },
+    "閉じる": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "除雪の計器": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plow gauges"
+          }
+        }
+      }
+    },
+    "除雪車 2 台": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two plows"
+          }
+        }
+      }
+    },
+    "雪 %.1f cm/時・%d 人が朝 7 時に出かける": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow %.1f cm/h · %d people leave at 7:00"
+          }
+        }
+      }
+    },
+    "雪が弱く燃料が多い夜で、町の星を集める": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lighter snow and more fuel for collecting stars"
+          }
+        }
+      }
+    },
+    "雪は降りつづく。いつ出るかが勝負": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It keeps snowing. Timing is everything"
+          }
+        }
+      }
+    },
+    "音と振動": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound & haptics"
+          }
+        }
+      }
+    },
+    "駅": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Station"
           }
         }
       }

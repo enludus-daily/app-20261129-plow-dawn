@@ -3,15 +3,23 @@
   "products": [
     {
       "type": "NON_CONSUMABLE",
-      "productId": "com.enludus.daily.template.pro",
-      "referenceName": "Pro",
+      "productId": "com.enludus.daily.022.pro",
+      "referenceName": "Plow by Dawn Pro",
       "price": 480,
       "familySharable": true,
-      "reviewNote": "Pro を買うと、すべての〇〇と詳しい振り返りが使えます。課金の画面は設定 > Pro から開けます。",
+      "reviewNote": "Pro を買うと、町 50（無料は 20）・除雪車 2 台・過去 30 夜・のんびりモードが使えます。課金の画面はホームの「設定」>「Pro でできること」から開けます。 / Pro unlocks 50 towns (20 free), a second plow, the past 30 nights and relaxed mode. Open it from Home > Settings > What Pro adds.",
       "reviewScreenshot": "docs/iap/paywall.png",
       "localizations": [
-        {"locale": "ja", "name": "Pro", "description": "すべての〇〇と詳しい振り返り"},
-        {"locale": "en-US", "name": "Pro", "description": "All 〇〇 and detailed reviews"}
+        {
+          "locale": "ja",
+          "name": "ゆきかき夜明け Pro",
+          "description": "町 50・除雪車 2 台・過去 30 夜・のんびりモード"
+        },
+        {
+          "locale": "en-US",
+          "name": "Plow by Dawn Pro",
+          "description": "50 towns, two plows, past 30 nights, relaxed mode"
+        }
       ]
     }
   ]

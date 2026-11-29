@@ -11,10 +11,27 @@ enum MainFlow {
     static let launchArguments: [String] = []
 
     /// 1 操作ずつ。各操作のあとに撮る。
+    /// 案内 3 ページ → 今夜の町 → ヒント → 出発を遅く → 出動 → 早送り → 引き直す → 消す → ホーム → 町 → 過去の夜 → 設定
     static let steps: [Step] = [
-        .tap("main.increment"),
-        .tap("main.increment"),
-        .tap("main.reset"),
+        .tap("main.onboardNext"),
+        .tap("main.onboardNext"),
+        .tap("main.onboardStart"),
+        .tap("main.daily"),
+        .tap("main.hint"),
+        .tap("main.later"),
+        .tap("main.deploy"),
+        .wait(0.5),
+        .tap("main.skip"),
+        .wait(1.0),
+        .tap("main.retry"),
+        .tap("main.clear"),
+        .tap("main.quit"),
+        .tap("main.towns"),
+        .tap("main.close"),
+        .tap("main.days"),
+        .tap("main.close"),
+        .tap("main.settings"),
+        .tap("main.close"),
     ]
 }
 

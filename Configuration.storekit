@@ -1,0 +1,21 @@
+{
+  "identifier" : "1A5E0022",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "480",
+      "familyShareable" : true,
+      "internalID" : "1A5E0022-0001",
+      "localizations" : [
+        { "description" : "町 50・除雪車 2 台・過去 30 夜・のんびりモード", "displayName" : "ゆきかき夜明け Pro", "locale" : "ja" },
+        { "description" : "50 towns, two plows, past 30 nights and relaxed mode", "displayName" : "Plow by Dawn Pro", "locale" : "en_US" }
+      ],
+      "productID" : "com.enludus.daily.022.pro",
+      "referenceName" : "Plow by Dawn Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_locale" : "ja_JP", "_storefront" : "JPN" },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}
