@@ -186,10 +186,11 @@ struct DrawingTests {
         #expect(model.departure == 360)
     }
 
-    @Test func hintPlacesPartOfAGoodRoute() {
+    @Test func hintPlacesPartOfAGoodRoute() async {
         let model = AppModel(persists: false)
         model.soundOn = false
         model.start(NightMaker.daily("2026-12-05"), run: .town(0))
+        await model.prepareHint()
         model.hint()
         #expect(model.route.count > 2)
         #expect(model.route.first == model.night.town.depot)

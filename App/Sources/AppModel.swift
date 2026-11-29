@@ -187,6 +187,13 @@ final class AppModel {
     }
 
     @ObservationIgnored private var hintWaiting = false
+
+    /// 今の夜の上手な道順を、裏で解き終えるまで待つ（テスト用）
+    func prepareHint() async {
+        let n = night
+        let best = await Task.detached { Solver.best(n).plan }.value
+        bestCache[key(n)] = best
+    }
     var playedToday: Bool { save.days[today] != nil }
     func unlocked(_ town: Int) -> Bool { town < TownMaker.freeTowns || pro }
 
@@ -294,6 +301,10 @@ final class AppModel {
     /// ヒント：上手な道順の最初の 4 割と、出発の時刻を置く（1 晩に何度でも。星は減らない）
     func hint() {
         guard phase == .plan else { return }
+        if bestCache[key(night)] == nil && (calm || still) {
+            // UI テスト・撮影は待たずに解く（流れを毎回同じにする）
+            bestCache[key(night)] = Solver.best(night).plan
+        }
         guard let best = bestCache[key(night)] else {
             // まだ解いている：解き終えたらヒントを出す
             hintWaiting = true
