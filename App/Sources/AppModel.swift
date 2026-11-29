@@ -310,7 +310,7 @@ final class AppModel {
         if calm {
             // UI テスト：画面を止めたまま待つ（描き直し続けると XCUITest が「押せない」と判断するため）
             minute = start + total / 2
-            try? await Task.sleep(for: .seconds(6))
+            try? await Task.sleep(for: .seconds(1.5))
             if Task.isCancelled { return }
             await morning()
             return

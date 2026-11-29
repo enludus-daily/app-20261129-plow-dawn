@@ -287,7 +287,7 @@ struct PlayView: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: 52)
             }
-            .buttonStyle(PressStyle(fill: Theme.night, ink: Theme.snow, edge: Theme.nightDeep))
+            .buttonStyle(PressStyle(fill: Theme.snow, ink: Theme.ink, edge: Theme.snowDeep))
             .accessibilityIdentifier("main.skip")
         }
     }

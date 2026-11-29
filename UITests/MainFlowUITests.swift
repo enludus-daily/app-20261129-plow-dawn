@@ -11,7 +11,7 @@ enum MainFlow {
     static let launchArguments: [String] = ["-uiTestFresh"]
 
     /// 1 操作ずつ。各操作のあとに撮る。
-    /// 案内 3 ページ → 今夜の町 → ヒント → 出発を遅く → 出動 → 早送り → 引き直す → 消す → ホーム → 町 → 過去の夜 → 設定
+    /// 案内 3 ページ → 今夜の町 → ヒント → 出発を遅く → 出動（UI テストでは 1.5 秒で朝になる）→ 引き直す → 消す → ホーム → 町 → 過去の夜 → 設定
     static let steps: [Step] = [
         .tap("main.onboardNext"),
         .tap("main.onboardNext"),
@@ -20,9 +20,7 @@ enum MainFlow {
         .tap("main.hint"),
         .tap("main.later"),
         .tap("main.deploy"),
-        .wait(0.5),
-        .tap("main.skip"),
-        .wait(1.0),
+        .wait(3.0),
         .tap("main.retry"),
         .tap("main.clear"),
         .tap("main.quit"),
