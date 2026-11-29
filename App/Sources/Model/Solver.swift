@@ -84,7 +84,8 @@ enum Solver {
             let d = town.distances(from: [cur])
             let target: Cell?
             if randomPick {
-                let sorted = pool.sorted { d[town.idx($0)] < d[town.idx($1)] }
+                // Set の並びは起動ごとに変わるので、距離が同じならマスの順で決める（毎回同じ道順にする）
+                let sorted = pool.sorted { (d[town.idx($0)], $0) < (d[town.idx($1)], $1) }
                 let k = min(sorted.count, 4)
                 target = k == 0 ? nil : sorted[rng.int(0..<k)]
             } else {
