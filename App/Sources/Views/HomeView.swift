@@ -7,7 +7,7 @@ struct HomeView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let wide = sizeClass == .regular && geo.size.width >= 600
+            let wide = sizeClass == .regular
             ZStack {
                 LinearGradient(colors: [Theme.nightDeep, Theme.night, Color(hex: 0x2C3E63)], startPoint: .top, endPoint: .bottom)
                     .ignoresSafeArea()
@@ -25,7 +25,7 @@ struct HomeView: View {
                             Spacer(minLength: 0)
                             mainButton
                         }
-                        .frame(width: min(360, geo.size.width * 0.42))
+                        .frame(width: min(360, max(200, geo.size.width * 0.42)))
                     }
                     .padding(16)
                 } else {

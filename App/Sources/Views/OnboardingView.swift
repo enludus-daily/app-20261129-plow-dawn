@@ -103,7 +103,7 @@ struct OnboardingPage: View {
     @ViewBuilder
     private var illustration: some View {
         if still {
-            OnboardingArt(index: index, t: 0.62)
+            OnboardingArt(index: index, t: 0.8)
         } else {
             TimelineView(.animation(minimumInterval: 1.0 / 30)) { tl in
                 let t = (tl.date.timeIntervalSinceReferenceDate / 3.2).truncatingRemainder(dividingBy: 1)

@@ -7,7 +7,7 @@ struct PlayView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let wide = sizeClass == .regular && geo.size.width > geo.size.height * 0.8
+            let wide = sizeClass == .regular
             ZStack {
                 Theme.sky(model.minute).ignoresSafeArea()
                 StarField(minute: model.minute).ignoresSafeArea().allowsHitTesting(false)
@@ -22,7 +22,7 @@ struct PlayView: View {
                             Spacer(minLength: 0)
                             controls
                         }
-                        .frame(width: min(340, max(240, geo.size.width * 0.38)))
+                        .frame(width: min(340, max(220, geo.size.width * 0.42)))
                     }
                     .padding(16)
                 } else {
@@ -61,12 +61,12 @@ struct PlayView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(titleText)
                     .font(Theme.title(20))
-                    .foregroundStyle(Theme.snow)
+                    .foregroundStyle(model.minute >= 380 ? Theme.ink : Theme.snow)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 Text(subtitleText)
                     .font(Theme.label(12, .medium))
-                    .foregroundStyle(Theme.snowShade)
+                    .foregroundStyle(model.minute >= 380 ? Theme.inkSoft : Theme.snowShade)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -402,11 +402,11 @@ struct ClockDial: View {
             VStack(spacing: -2) {
                 Text(phase == .plan ? "0:00" : Clock.text(Int(minute)))
                     .font(Theme.clock(15))
-                    .foregroundStyle(Theme.snow)
+                    .foregroundStyle(minute >= 380 ? Theme.ink : Theme.snow)
                     .contentTransition(.numericText())
                 Text(minute >= Double(Rules.dawn) ? tr("朝", "dawn") : tr("夜", "night"))
                     .font(Theme.label(9, .semibold))
-                    .foregroundStyle(Theme.snowShade)
+                    .foregroundStyle(minute >= 380 ? Theme.inkSoft : Theme.snowShade)
             }
         }
         .frame(width: 58, height: 58)

@@ -85,7 +85,7 @@ struct TownPainter {
         let dark = Theme.darkness(state.minute)
         if dark > 0.01 { ctx.fill(Path(full), with: .color(Color(hex: 0x2A3F6E).opacity(dark))) }
         let dawn = max(0, min(1, (state.minute - 330) / 90))
-        if dawn > 0.01 { ctx.fill(Path(full), with: .color(Theme.dawnPink.opacity(0.22 * dawn))) }
+        if dawn > 0.01 { ctx.fill(Path(full), with: .color(Theme.dawnPink.opacity(0.12 * dawn))) }
         drawLights(&ctx, dark: dark)
         drawAmbulance(&ctx)
         drawPlows(&ctx, dark: dark)

@@ -40,7 +40,7 @@ enum Theme {
     // 意味のある小さな点
     static let red = Color(hex: 0xE5484D)
     static let ok = Color(hex: 0x2FA37A)
-    static let buried = Color(hex: 0x8A9CB8)
+    static let buried = Color(hex: 0x5F7396)
 
     // 屋根の色（家ごと）
     static let roofs: [Color] = [Color(hex: 0xB65A4A), Color(hex: 0x4F6E91), Color(hex: 0x6F8B5E), Color(hex: 0x8A6A9E)]
