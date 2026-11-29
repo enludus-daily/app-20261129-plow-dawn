@@ -307,6 +307,14 @@ final class AppModel {
         let total = Double(Rules.dawn) - start
         let seconds = calm ? 8.0 : (reduceMotion ? 3.0 : 9.0)
         let frames = Int(seconds * (calm ? 4 : 30))
+        if calm {
+            // UI テスト：画面を止めたまま待つ（描き直し続けると XCUITest が「押せない」と判断するため）
+            minute = start + total / 2
+            try? await Task.sleep(for: .seconds(6))
+            if Task.isCancelled { return }
+            await morning()
+            return
+        }
         var refuelSeen = Set<Int>()
         var fuelOutSeen = Set<Int>()
         for f in 0...frames {

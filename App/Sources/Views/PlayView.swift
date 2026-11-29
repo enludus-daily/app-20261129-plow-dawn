@@ -93,11 +93,12 @@ struct PlayView: View {
         GeometryReader { geo in
             let g = MapGeometry(size: geo.size)
             ZStack {
-                TimelineView(.periodic(from: .now, by: 0.6)) { tl in
-                    let blink = model.still || model.calm || model.phase != .running ? true : Int(tl.date.timeIntervalSinceReferenceDate / 0.6) % 2 == 0
-                    TownCanvas(state: MapState(night: model.night, outcome: model.preview, plan: model.plan, plow: model.plow,
-                                               minute: model.phase == .plan ? 0 : model.minute, phase: model.phase, walk: model.walk,
-                                               showForecast: true, beaconOn: blink, paths: model.walkPaths))
+                if model.still || model.calm || model.phase != .running {
+                    townCanvas(blink: true)
+                } else {
+                    TimelineView(.periodic(from: .now, by: 0.6)) { tl in
+                        townCanvas(blink: Int(tl.date.timeIntervalSinceReferenceDate / 0.6) % 2 == 0)
+                    }
                 }
                 Snowfall(paused: model.still || model.calm || model.activeSheet != nil || model.phase == .done, heavy: model.phase != .morning)
                     .allowsHitTesting(false)
@@ -151,6 +152,12 @@ struct PlayView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .animation(model.still ? nil : .spring(response: 0.35, dampingFraction: 0.75), value: model.pops)
         .animation(model.still ? nil : .easeOut(duration: 0.25), value: model.banner)
+    }
+
+    private func townCanvas(blink: Bool) -> some View {
+        TownCanvas(state: MapState(night: model.night, outcome: model.preview, plan: model.plan, plow: model.plow,
+                                   minute: model.phase == .plan ? 0 : model.minute, phase: model.phase, walk: model.walk,
+                                   showForecast: true, beaconOn: blink, paths: model.walkPaths))
     }
 
     // MARK: 状態（燃料・終わる時刻・持つ道・救急車）

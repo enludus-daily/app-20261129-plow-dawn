@@ -76,11 +76,18 @@ struct ResultSheet: View {
                         .font(Theme.body(15, .medium))
                         .foregroundStyle(Theme.inkSoft)
                     HouseStrip(houses: r.houses)
+                    if model.night.town.index == r.town {
+                        TownCanvas(state: MapState(night: model.night, outcome: model.preview, plan: model.plan, plow: model.plow, minute: Double(Rules.dawn),
+                                                   phase: .done, walk: 1, showForecast: false, beaconOn: true, paths: model.walkPaths))
+                            .aspectRatio(CGFloat(Town.cols) / CGFloat(Town.rows), contentMode: .fit)
+                            .frame(maxHeight: 300)
+                            .allowsHitTesting(false)
+                    }
                     VStack(spacing: 8) {
                         line(icon: "cross.case.fill", ok: r.ambulance, r.ambulance ? tr("救急車が病院まで通れた", "The ambulance reached the hospital") : tr("救急車が雪で通れなかった", "The ambulance got stuck"))
                         line(icon: "fuelpump.fill", ok: !r.fuelOut, r.fuelOut ? tr("途中で燃料が切れた（給油所に寄ろう）", "Ran out of fuel (stop at the gas station)") : tr("燃料はもった", "Fuel lasted"))
                         if r.counts && r.kind.isDaily {
-                            line(icon: "flame.fill", ok: true, trf("%d 夜連続", "%d nights in a row", r.streak))
+                            line(icon: "flame.fill", ok: true, trf("%d 夜つづけて出動", "Streak: %d nights", r.streak))
                         }
                         if r.newBest {
                             line(icon: "star.fill", ok: true, tr("この町の星を更新した", "New best for this town"))
@@ -223,8 +230,9 @@ struct TownTile: View {
                 Spacer()
                 if locked { Image(systemName: "lock.fill").font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.beaconDeep) }
             }
-            StyleGlyph(style: TownMaker.style(for: index))
-                .frame(height: 30)
+            TownThumb(index: index)
+                .frame(height: 86)
+                .frame(maxWidth: .infinity)
             Text(TownNames.name(index)).font(Theme.label(14, .bold)).foregroundStyle(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
             StarsRow(stars: stars, size: 11)
         }
@@ -233,6 +241,19 @@ struct TownTile: View {
         .opacity(locked ? 0.75 : 1)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(TownNames.name(index) + (locked ? tr("（Pro）", " (Pro)") : "") + trf("、星 %d", ", %d stars", stars))
+    }
+}
+
+/// 町の小さな地図（雪の 0:00）
+struct TownThumb: View {
+    let index: Int
+    var body: some View {
+        let town = TownMaker.make(index: index)
+        let night = Night(town: town, rate: 2, tank: 100, ambulance: Ambulance(house: 0, minute: 999), seed: 0)
+        TownCanvas(state: MapState(night: night, outcome: Simulator.run(night, Plan.empty(night)), plan: Plan.empty(night), plow: 0,
+                                   minute: 300, phase: .plan, walk: 0, showForecast: false, beaconOn: false))
+            .aspectRatio(CGFloat(Town.cols) / CGFloat(Town.rows), contentMode: .fit)
+            .accessibilityHidden(true)
     }
 }
 

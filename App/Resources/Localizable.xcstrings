@@ -56,6 +56,17 @@
         }
       }
     },
+    "%d 夜つづけて出動": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streak: %d nights"
+          }
+        }
+      }
+    },
     "%d 夜連続": {
       "extractionState": "manual",
       "localizations": {

@@ -98,10 +98,6 @@ struct TownPainter {
         for c in town.allCells where town.at(c) == .block {
             let r = rect(c)
             let kind = town.decor[town.idx(c)]
-            // 雪の庭のむら
-            if (c.x + c.y * 3) % 4 == 0 {
-                ctx.fill(Path(ellipseIn: r.insetBy(dx: s * 0.18, dy: s * 0.26)), with: .color(Theme.snowSoft))
-            }
             switch kind {
             case 1: drawTree(&ctx, at: CGPoint(x: r.midX - s * 0.12, y: r.midY - s * 0.08), r: s * 0.2)
                 drawTree(&ctx, at: CGPoint(x: r.midX + s * 0.18, y: r.midY + s * 0.16), r: s * 0.15)
@@ -118,23 +114,22 @@ struct TownPainter {
         }
     }
 
-    /// 真上から見たもみの木：星形の枝に雪が乗る
+    /// 真上から見た木：丸い葉のかたまりに雪が乗る
     func drawTree(_ ctx: inout GraphicsContext, at p: CGPoint, r: CGFloat) {
-        func star(_ radius: CGFloat, inner: CGFloat, dx: CGFloat = 0, dy: CGFloat = 0) -> Path {
-            var path = Path()
-            for i in 0..<12 {
-                let a = Double(i) * .pi / 6 - .pi / 2
-                let rr = i % 2 == 0 ? radius : radius * inner
-                let pt = CGPoint(x: p.x + dx + CGFloat(cos(a)) * rr, y: p.y + dy + CGFloat(sin(a)) * rr)
-                if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
-            }
-            path.closeSubpath()
-            return path
+        let green = Color(hex: 0x5A8A76)
+        let parts: [(CGFloat, CGFloat, CGFloat)] = [(-0.35, 0.1, 0.62), (0.35, 0.15, 0.6), (0, -0.3, 0.66)]
+        for (dx, dy, k) in parts {
+            let c = CGRect(x: p.x + dx * r - r * k + r * 0.12, y: p.y + dy * r - r * k + r * 0.2, width: r * k * 2, height: r * k * 2)
+            ctx.fill(Path(ellipseIn: c), with: .color(Theme.snowDeep.opacity(0.45)))
         }
-        ctx.fill(star(r, inner: 0.62, dx: r * 0.15, dy: r * 0.25), with: .color(Theme.snowDeep.opacity(0.45)))
-        ctx.fill(star(r, inner: 0.62), with: .color(Color(hex: 0x4F7D6B)))
-        ctx.fill(star(r * 0.66, inner: 0.6), with: .color(Color.white.opacity(0.9)))
-        ctx.fill(Path(ellipseIn: CGRect(x: p.x - r * 0.12, y: p.y - r * 0.12, width: r * 0.24, height: r * 0.24)), with: .color(Color(hex: 0x4F7D6B)))
+        for (dx, dy, k) in parts {
+            let c = CGRect(x: p.x + dx * r - r * k, y: p.y + dy * r - r * k, width: r * k * 2, height: r * k * 2)
+            ctx.fill(Path(ellipseIn: c), with: .color(green))
+        }
+        for (dx, dy, k) in parts {
+            let c = CGRect(x: p.x + dx * r - r * k * 0.75, y: p.y + dy * r - r * k * 0.9, width: r * k * 1.3, height: r * k * 1.1)
+            ctx.fill(Path(ellipseIn: c), with: .color(Color.white.opacity(0.92)))
+        }
     }
 
     // MARK: 水
@@ -202,7 +197,7 @@ struct TownPainter {
             // 雪：深いほど白く。歩けない深さは真っ白に近い
             let cover: Double
             if town.at(c).alwaysClear { cover = 0 } else if snow <= Rules.light { cover = snow / Rules.light * 0.25 } else { cover = min(0.97, 0.45 + (snow - Rules.light) / (Rules.walkable - Rules.light) * 0.4 + (snow > Rules.walkable ? 0.1 : 0)) }
-            if cover > 0 { ctx.fill(shape, with: .color(Theme.snow.opacity(cover))) }
+            if cover > 0 { ctx.fill(shape, with: .color(Color(hex: 0xE2EAF4).opacity(cover))) }
             // 吹きだまり（波の線）
             if town.driftAt(c) > 1.1 && !town.at(c).alwaysClear {
                 let r = rect(c)
@@ -248,26 +243,38 @@ struct TownPainter {
         for g in town.gas { drawGas(&ctx, g) }
     }
 
+    /// 家（真上から見た寄棟の屋根。上下の面に雪が乗り、左右の面に屋根の色が見える）
     func drawHouse(_ ctx: inout GraphicsContext, _ h: House) {
-        let r = rect(h.cell).insetBy(dx: s * 0.13, dy: s * 0.13)
-        // 影
-        ctx.fill(Path(roundedRect: r.offsetBy(dx: s * 0.04, dy: s * 0.05), cornerRadius: s * 0.08), with: .color(Theme.snowDeep.opacity(0.6)))
-        // 屋根（真上から：棟で 2 面に分かれ、雪が乗る）
+        let r = rect(h.cell).insetBy(dx: s * 0.1, dy: s * 0.12)
         let roof = Theme.roofs[h.roof % Theme.roofs.count]
-        ctx.fill(Path(roundedRect: r, cornerRadius: s * 0.08), with: .color(roof))
-        let snowRoof = r.insetBy(dx: s * 0.05, dy: s * 0.05)
-        ctx.fill(Path(roundedRect: snowRoof, cornerRadius: s * 0.06), with: .color(Color.white.opacity(0.94)))
+        ctx.fill(Path(roundedRect: r.offsetBy(dx: s * 0.05, dy: s * 0.06), cornerRadius: s * 0.06), with: .color(Theme.snowDeep.opacity(0.65)))
+        ctx.fill(Path(roundedRect: r, cornerRadius: s * 0.06), with: .color(roof))
+        let inset = r.height * 0.42
+        let ridgeL = CGPoint(x: r.minX + inset, y: r.midY), ridgeR = CGPoint(x: r.maxX - inset, y: r.midY)
+        var top = Path()
+        top.move(to: CGPoint(x: r.minX + 1, y: r.minY + 1))
+        top.addLine(to: CGPoint(x: r.maxX - 1, y: r.minY + 1))
+        top.addLine(to: ridgeR)
+        top.addLine(to: ridgeL)
+        top.closeSubpath()
+        ctx.fill(top, with: .color(Color.white.opacity(0.96)))
+        var bottom = Path()
+        bottom.move(to: CGPoint(x: r.minX + 1, y: r.maxY - 1))
+        bottom.addLine(to: CGPoint(x: r.maxX - 1, y: r.maxY - 1))
+        bottom.addLine(to: ridgeR)
+        bottom.addLine(to: ridgeL)
+        bottom.closeSubpath()
+        ctx.fill(bottom, with: .color(Theme.snowSoft))
         var ridge = Path()
-        ridge.move(to: CGPoint(x: snowRoof.minX + s * 0.04, y: snowRoof.midY))
-        ridge.addLine(to: CGPoint(x: snowRoof.maxX - s * 0.04, y: snowRoof.midY))
-        ctx.stroke(ridge, with: .color(roof.opacity(0.75)), lineWidth: max(1, s * 0.05))
-        // 煙突
-        let ch = CGRect(x: r.maxX - s * 0.2, y: r.minY + s * 0.06, width: s * 0.1, height: s * 0.1)
-        ctx.fill(Path(ch), with: .color(Theme.inkSoft))
-        // 人の数（小さな点）
+        ridge.move(to: ridgeL)
+        ridge.addLine(to: ridgeR)
+        ctx.stroke(ridge, with: .color(roof), lineWidth: max(1.2, s * 0.05))
+        // 人の数（目的地の色の点）
+        let dotW = s * 0.085
+        let start = r.midX - CGFloat(h.people) * dotW * 0.62
         for i in 0..<h.people {
-            let px = r.minX + s * 0.1 + CGFloat(i) * s * 0.1
-            ctx.fill(Path(ellipseIn: CGRect(x: px, y: r.maxY - s * 0.15, width: s * 0.07, height: s * 0.07)), with: .color(goalColor(h.goal)))
+            let px = start + CGFloat(i) * dotW * 1.25
+            ctx.fill(Path(ellipseIn: CGRect(x: px, y: r.maxY - s * 0.15, width: dotW, height: dotW)), with: .color(goalColor(h.goal)))
         }
     }
 
@@ -388,7 +395,7 @@ struct TownPainter {
 
     func drawLights(_ ctx: inout GraphicsContext, dark: Double) {
         guard dark > 0.02 else { return }
-        let glow = dark / 0.3
+        let glow = dark / 0.2
         // 家の窓
         for h in town.houses {
             let r = rect(h.cell)
